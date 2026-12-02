@@ -181,7 +181,7 @@ jobs:
             if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
             git commit --quiet -F "$RUNNER_TEMP/in/message.txt"
             if git push --quiet origin HEAD:main; then exit 0; fi
-            git reset --quiet --soft HEAD~1
+            git reset --quiet --hard HEAD~1
             sleep $((attempt * 5))
           done
           echo "could not push after 5 attempts"; exit 1
