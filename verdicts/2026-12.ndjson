@@ -19,3 +19,4 @@
 {"at":"2026-12-07T02:16:20.777Z","verdict":"PASS","origin":"log-staging.emojery.app/g6","size":124,"notes":[],"jwksAdded":[]}
 {"at":"2026-12-07T11:43:50.667Z","verdict":"PASS","origin":"log-staging.emojery.app/g6","size":124,"notes":[],"jwksAdded":[]}
 {"at":"2026-12-07T20:16:21.292Z","verdict":"PASS","origin":"log-staging.emojery.app/g6","size":125,"notes":["the mirror lags: its newest anchor is 124, the bucket's is 125"],"jwksAdded":[]}
+{"at":"2026-12-07T20:46:31.287Z","verdict":"PASS","origin":"log-staging.emojery.app/g6","size":150,"notes":["the mirror lags: its newest anchor is 125, the bucket's is 150"],"jwksAdded":[]}
