@@ -32,7 +32,7 @@ concurrency:
 env:
   LOG_NAME: log-staging.emojery.app
   API: https://api-staging.emojery.app
-  VERIFIER_COMMIT: eba60ed07f22e8cbafeb8be09b5cdc8000eea0ae
+  VERIFIER_COMMIT: 267e85ee045e8910eeed563304157997718bb05d
 
 jobs:
   check:
