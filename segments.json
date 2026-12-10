@@ -1,0 +1,22 @@
+{
+ "segments": [
+  {
+   "origin": "log-staging.emojery.app/g6",
+   "month": "2026-12",
+   "range": [
+    0,
+    0
+   ],
+   "leaves": [
+    0,
+    156
+   ],
+   "sha256": "21663deb7f9459800ed5e5a5d5baf0e0e9965240fdbeb7e3ad3ba9cc8b53df5e",
+   "size": 340953,
+   "urls": [
+    "https://sandbox.zenodo.org/records/658607/files/g6-2026-12.tar.zst?download=1",
+    "https://archive.org/download/emojery-log-staging-g6-2026-12/g6-2026-12.tar.zst"
+   ]
+  }
+ ]
+}
