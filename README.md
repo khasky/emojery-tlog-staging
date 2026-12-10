@@ -12,22 +12,26 @@ A workflow in this repository runs [`emojery-verifier`](https://github.com/khask
 
 ## Reading the commit history
 
-Each verification run that changes something is one commit by the workflow. The first line names the run's main event, led by an emoji; the body lists everything the commit holds (the verdict with the origin and size it was reached at, how many anchors and keys were added, whether `index.json` moved). When a run holds several events, the first line shows the highest in this table:
+Each commit is one verification run that changed something here, written by the workflow. The first line says what happened, in plain words, with the number of log entries it concerns; a second paragraph appears only when the run did more than that line says. Three terms:
 
-| Commit message | What it means |
+- **entry**: one record in the log: a vote, an account's sign-up, a revocation. The count only grows.
+- **timestamp in Rekor**: an anchor. The log's signed summary (its checkpoint) at that many entries, recorded in [Sigstore Rekor](https://docs.sigstore.dev/logging/overview/), a public log Emojery does not run. Once it is there, the log cannot later show a different history up to that point without the change being visible.
+- **generation**: the log's numbering run. It starts at 0; an operator restart (rare, and recorded in `index.json`) opens the next one and starts the count over.
+
+| First line | What it means |
 | --- | --- |
-| `❌ anchor conflict <origin> <size>` | the bucket serves an anchor that differs from the one this repository holds at the same size; the new one is kept beside it as `<size>.conflict-<sha256>.json` and the run fails |
-| `❌ fail <origin> <size>` | the verifier found the log inconsistent; the notes in the verdict line say what |
-| `🧹 new generation <origin>` | the first anchors of a new generation `g<k>`: the log was started over and `tree_size` restarted at 0 |
-| `⚓ anchor <origin> <size>` | new anchors were copied; `<size>` is the newest one's tree size, and the verdict is pass |
-| `⏳ anchor <origin> <size>` | new anchors were copied while the verdict is wait: a part of the log is not anchored or not checked yet |
-| `🔐 add <n> jwks keys` | a sign-in provider's public key was archived the first time a run saw it |
-| `🧭 update index` | `index.json` (the rewind records) changed |
-| `✅ pass <origin> <size>` | only the verdict line, which differs from the previous one; the verdict is pass |
-| `⏳ wait <origin> <size>` | only the verdict line, which differs from the previous one; the verdict is wait |
-| `✅ full pass <origin> <size>` | the nightly run that replays the whole log; it commits its line every night |
+| `✅ Verified 163 entries` | the check passed at that size; only the result line in `verdicts/` was added |
+| `⚓ Timestamped the log at 163 entries in Rekor` | a new anchor was copied here, and the check passed |
+| `🔍 Nightly full check: all 163 entries replayed and verified` | the once-a-night run that re-reads every entry from the start; it always commits |
+| `🔐 Saved 1 new sign-in provider key` | a public key of a sign-in provider (Google, Apple, ...) was archived the first time a run saw it, so old sign-ups stay checkable after the provider rotates it |
+| `🌱 Log started: first timestamp in Rekor at 3 entries` | the first anchor of the log |
+| `🧹 Log restarted as generation 1` | the first anchor of a new generation |
+| `🧭 Updated the record of log restarts (index.json)` | `index.json` changed |
+| `⏳ Check waiting at 163 entries: ...` | the newest part is not timestamped yet, or the log was out of reach; the next run retries |
+| `❌ Check failed at 163 entries: ...` | the log is inconsistent; the notes in that run's line in `verdicts/` say what |
+| `❌ Anchor conflict at 163 entries: ...` | the log served an anchor that differs from the one already recorded here; the new one is kept beside it as `<size>.conflict-<sha256>.json` and the run fails |
 
-A line ends in `(wait)` when the verdict is wait and the first line names another event. A quick run that repeats the previous verdict commits nothing.
+A line ending in `(check waiting)` names another event while the check itself is waiting. `(generation 2)` after the count names a generation past the first. Commits before 2026-12-10 use an older, terser form (`✅ pass log-staging.emojery.app/g0 162`, `⚓ anchor log-staging.emojery.app/g0 162`); they mean the same events.
 
 The log is pseudonymous. Do not attempt to re-identify pseudonyms in this log or link them with other data about a person.
 
